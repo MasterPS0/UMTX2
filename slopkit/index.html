@@ -1,5 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+<html manifest="cache.appcache">
+<!-- <html manifest="cache.appcache"> -->
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,14 +22,59 @@
     backdrop-filter:blur(12px);
   }
   .loader span { display:inline-block; animation:pulse 1.2s ease-in-out infinite; }
+  .cache-progress { margin:18px auto 8px; width:280px; max-width:80vw; height:13px; border-radius:20px; background:#253148; overflow:hidden; border:1px solid #42516b; }
+  #cache-bar { width:0%; height:100%; background:linear-gradient(90deg,#18b87d,#49d7ff); transition:width .15s ease; }
+  #cache-percent { display:block; margin:8px 0; color:#49d7ff; font-size:25px; font-weight:bold; }
+  #cache-status { display:block; font-size:12px; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 </style>
 <script>
-location.replace("slopkit/poops.html?go=1&auto=1&trigger=netcontrol&payload=1&v=full");
+(function () {
+  var target = "slopkit/slopkit/poops.html?go=1&auto=1&trigger=netcontrol&payload=1&v=full";
+  var app = window.applicationCache;
+  var finished = false;
+  var loaded = 0, total = 0;
+  function byId(id) { return document.getElementById(id); }
+  function show(percent, message) {
+    percent = Math.max(0, Math.min(100, Math.round(percent)));
+    var pct = byId("cache-percent"), bar = byId("cache-bar"), status = byId("cache-status");
+    if (pct) pct.textContent = percent + "%";
+    if (bar) bar.style.width = percent + "%";
+    if (status) status.textContent = message;
+  }
+  function go() {
+    if (finished) return;
+    finished = true;
+    show(100, "Cache complete! Opening Slopkit...");
+    window.setTimeout(function () { location.replace(target); }, 1400);
+  }
+  if (!app) {
+    window.addEventListener("load", function () { show(0, "Offline cache unsupported by this browser"); });
+    return;
+  }
+  app.addEventListener("checking", function () { show(0, "Checking offline cache..."); }, false);
+  app.addEventListener("downloading", function () { show(0, "Downloading Slopkit cache..."); }, false);
+  app.addEventListener("progress", function (e) {
+    if (finished) return;
+    if (typeof e.total === "number" && e.total > 0) total = e.total;
+    if (typeof e.loaded === "number") loaded = e.loaded;
+    if (total) show(Math.min(99, loaded / total * 100), "Caching files: " + loaded + " / " + total);
+    else show(0, "Caching files: " + loaded + " (total unavailable)");
+  }, false);
+  app.addEventListener("cached", go, false);
+  app.addEventListener("updateready", function () { try { app.swapCache(); } catch (e) {} go(); }, false);
+  app.addEventListener("noupdate", go, false);
+  app.addEventListener("obsolete", function () { show(0, "Offline cache removed; reconnect and reload"); }, false);
+  app.addEventListener("error", function () { show(total ? Math.min(99, loaded / total * 100) : 0, "Cache failed! Keep server running and reload."); }, false);
+  window.addEventListener("load", function () {
+    if (app.status === app.IDLE || app.status === app.UPDATEREADY) go();
+    else if (app.status === app.UNCACHED) show(0, "Waiting for offline cache...");
+  }, false);
+})();
 </script>
 </head>
 <body>
-<div class="loader"><span>⏳</span> Loading Exploit Host…</div>
+<div class="loader"><span>⏳</span> Loading Exploit Host…<div class="cache-progress"><div id="cache-bar"></div></div><strong id="cache-percent">0%</strong><span id="cache-status">Preparing offline cache...</span></div>
 <noscript>
   <a href="slopkit/poops.html?go=1&amp;auto=1&amp;trigger=netcontrol&amp;payload=1&amp;v=full" style="color:#47c76a;">Start</a>
 </noscript>
