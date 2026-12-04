@@ -92,6 +92,16 @@ const payload_map = [
         supportedFirmwares: ["1.","2.","3.","4."],
         toPort: 9021
     },
+	{
+        displayTitle: "Kstuff-ng",
+        description: "Kstuff-ng v1.03",
+        fileName: "kstuff.elf",
+        author: "sleirsgoevy, john-tornblom, EchoStretch, buzzer-re, BestPig, LightningMods, zecoxao, idlesauce",
+        projectSource: "https://github.com/EchoStretch/kstuff-lite",
+        binarySource: "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.01/",
+        version: "1.03",
+        toPort: 9021
+    },
     {
         displayTitle: "Kstuff Lite 1.09",
         description: "FPKG enabler",
@@ -100,16 +110,6 @@ const payload_map = [
         projectSource: "https://github.com/EchoStretch/kstuff-lite",
         binarySource: "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.01/",
         version: "1.09",
-        toPort: 9021
-    },
-    {
-        displayTitle: "Kstuff Lite 1.11",
-        description: "FPKG enabler",
-        fileName: "kstuff.elf",
-        author: "sleirsgoevy, john-tornblom, EchoStretch, buzzer-re, BestPig, LightningMods, zecoxao, idlesauce",
-        projectSource: "https://github.com/EchoStretch/kstuff-lite",
-        binarySource: "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.01/",
-        version: "1.11",
         toPort: 9021
     },
     {
