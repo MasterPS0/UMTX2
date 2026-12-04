@@ -103,13 +103,13 @@ const payload_map = [
         toPort: 9021
     },
     {
-        displayTitle: "kstuff-1.15",
-        description: "kstuff-1.15-dr-test3-stable",
+        displayTitle: "Kstuff Lite 1.11",
+        description: "FPKG enabler",
         fileName: "kstuff.elf",
         author: "sleirsgoevy, john-tornblom, EchoStretch, buzzer-re, BestPig, LightningMods, zecoxao, idlesauce",
         projectSource: "https://github.com/EchoStretch/kstuff-lite",
         binarySource: "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.01/",
-        version: "1.15",
+        version: "1.11",
         toPort: 9021
     },
     {
@@ -133,13 +133,13 @@ const payload_map = [
         toPort: 9021
     },
     {
-        displayTitle: "ShadowMountPlus",
+        displayTitle: "shadowmountplus",
         description: "Mount games has never been easier with shadowmountplus",
         fileName: "shadowmountplus.elf",
         author: "drakmor",
         projectSource: "https://github.com/drakmor/ShadowMountPlus/",
         binarySource: "https://github.com/drakmor/ShadowMountPlus/releases/tag/1.6beta5",
-        version: "1.7beta12",
+        version: "1.6test15f",
         toPort: 9021
     },
 	{
